@@ -20,7 +20,11 @@
 
 ## Why KOR-Orchestrator?
 
-Running parallel CFD simulations (OpenFOAM, MPI) on a personal laptop creates three problems that no existing tool solves cleanly:
+High-performance engineering tasks—such as 1.7M-cell OpenFOAM aerodynamic iterations, multi-agent LLM scraping pipelines, and parallel finite element analysis—are traditionally built to run on dedicated HPC clusters managed by enterprise scheduling software like SLURM. 
+
+When developers attempt to execute these identical, resource-heavy containerized workloads locally on personal laptops, they face major workstation limitations: terminal lockups, thermal throttling, risk of battery degradation, and silent process failures buried inside tens of thousands of lines of log data.
+
+**KOR-Orchestrator** bridges this gap. It provides a lightweight, local-first background task pipeline that treats your personal workstation like a production compute node, enforcing strict hardware protection boundaries and automated power management profiles without any infrastructure bloat.
 
 | Problem | What happens | KOR's solution |
 |---|---|---|
