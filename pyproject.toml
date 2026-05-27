@@ -1,0 +1,40 @@
+[build-system]
+requires      = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name        = "kor-orchestrator"
+version     = "1.0.0"
+description = "Lightweight personal engineering workstation task daemon with hardware telemetry"
+readme      = "README.md"
+license     = { text = "MIT" }
+authors     = [{ name = "karahanli" }]
+requires-python = ">=3.11"
+# Zero external dependencies — pure stdlib
+dependencies = []
+
+keywords = [
+    "openfoam", "cfd", "task-queue", "telemetry",
+    "thermal", "engineering", "automation",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+kor-queue = "kor.cli:main"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["kor*"]

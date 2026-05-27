@@ -1,0 +1,39 @@
+/*
+ * 50-kor-orchestrator.rules
+ * ════════════════════════════════════════════════════════════════════════
+ * Polkit JavaScript rules file — grants KOR-Orchestrator the right to
+ * call `systemctl poweroff` from an active console session WITHOUT a
+ * password prompt.
+ *
+ * Security model:
+ *   • Matches ONLY the org.freedesktop.login1.power-off action
+ *     (the action systemctl poweroff triggers via logind).
+ *   • subject.active → only live, seat-attached sessions qualify.
+ *     A remote SSH session with no display seat will NOT match.
+ *   • subject.isInGroup("sudo") guard: restricts the privilege to
+ *     users who are already trusted administrators on this machine.
+ *     Remove or adjust this guard if you use a different admin group.
+ *
+ * Installation:
+ *   sudo cp polkit/50-kor-orchestrator.rules /etc/polkit-1/rules.d/
+ *   sudo systemctl restart polkit
+ *
+ * Verification (run as your user, NOT root):
+ *   pkcheck --action-id org.freedesktop.login1.power-off \
+ *            --process $$  --allow-user-interaction
+ *   # Expected output: "authorized"
+ *
+ * Removal (fully reverts the privilege):
+ *   sudo rm /etc/polkit-1/rules.d/50-kor-orchestrator.rules
+ *   sudo systemctl restart polkit
+ */
+
+polkit.addRule(function(action, subject) {
+    // Only match the system poweroff action
+    if (action.id === "org.freedesktop.login1.power-off") {
+        // Only grant to active console users in the sudo/admin group
+        if (subject.active && (subject.isInGroup("sudo") || subject.isInGroup("admin"))) {
+            return polkit.Result.YES;
+        }
+    }
+});

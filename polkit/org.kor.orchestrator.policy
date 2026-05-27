@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+    "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+    "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+
+<!--
+    KOR-Orchestrator Polkit Policy
+    ════════════════════════════════════════════════════════════════════════
+    This file defines a single, tightly-scoped privilege:
+      org.kor.orchestrator.poweroff
+
+    It grants the ACTIVE console user the right to trigger a system
+    power-off WITHOUT an interactive password prompt.
+
+    Security boundary:
+      • This rule does NOT grant any other privilege (no root shell,
+        no package management, no file system access).
+      • "allow_inactive" is explicitly set to "no" — remote/headless
+        sessions cannot use this without a live console.
+      • This is the *definition* file. A matching .rules file in
+        /etc/polkit-1/rules.d/ (50-kor-orchestrator.rules) maps the
+        systemd login1 power-off action onto this identity.
+
+    Installation:
+      sudo cp polkit/org.kor.orchestrator.policy \
+          /usr/share/polkit-1/actions/
+
+    This file alone does NOT grant anything — it only declares the action.
+    The 50-kor-orchestrator.rules file performs the actual grant.
+-->
+<policyconfig>
+
+  <vendor>KOR-Orchestrator</vendor>
+  <vendor_url>https://github.com/karahanli/KOR-Orchestrator</vendor_url>
+
+  <action id="org.kor.orchestrator.poweroff">
+
+    <description>
+      Allow KOR-Orchestrator to initiate a system power-off via
+      systemctl poweroff upon compute job completion or fatal crash.
+    </description>
+
+    <message>
+      KOR-Orchestrator needs to power off the system.
+      This was triggered by a configured compute job policy.
+    </message>
+
+    <icon_name>system-shutdown</icon_name>
+
+    <defaults>
+      <!-- No privilege for network/inactive sessions -->
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <!-- Active local console session: allow without password -->
+      <allow_active>yes</allow_active>
+    </defaults>
+
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/systemctl</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">poweroff</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">false</annotate>
+
+  </action>
+
+</policyconfig>

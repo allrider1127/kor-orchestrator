@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env/
+*.egg-info/
+dist/
+build/
+
+# KOR runtime data (user-space, never commit)
+~/.config/kor-orchestrator/
+
+# Database and logs
+*.db
+*.db-shm
+*.db-wal
+logs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
